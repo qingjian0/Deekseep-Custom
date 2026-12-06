@@ -2,6 +2,7 @@
 <resources>
     <string-array name="xposedscope">
         <item>com.deepseek.chat</item>
+        <item>com.openai.chatgpt</item>
         <item>ds.dsh.DeepSeek</item>
     </string-array>
 </resources>
