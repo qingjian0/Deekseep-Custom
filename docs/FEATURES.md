@@ -92,3 +92,14 @@ Conversation Relay 是外部 Provider 转发能力，与本地 Gateway 调用 De
 6. 是否在对应 DeepSeek 版本、渠道与 LSPosed 设备上完成真机验证。
 
 验证等级定义见 [TESTING.md](TESTING.md)，当前状态见 [PROJECT_STATUS.md](PROJECT_STATUS.md)。
+
+
+## 8. ChatGPT Android（实验性）
+
+分支 feature/chatgpt-hook-adapter 加入独立 Xposed 入口路由和只读宿主探测：
+- 目标包名：com.openai.chatgpt；
+- 记录 base/split APK 的 SHA-256 与文件大小；
+- 不复用 DeepSeek 的 HostCompat、混淆映射、存储路径或 Hook；
+- 不安装模型、提示词、会话或 Agent 功能 Hook。
+
+此前 ChatGPT_1.2026.335.apks 的 DEX 逆向线索、功能 Hook 目录、证据等级和后续验收标准见 [ChatGPT Android Hook 功能目录](CHATGPT_ANDROID_HOOK_CATALOG.md)。这些符号仍需重新核验样本哈希、完整 descriptor 和运行时调用链，不能视为已支持版本。

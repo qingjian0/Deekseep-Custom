@@ -1,6 +1,6 @@
 # ROI
 
-ROI 是面向官方 DeepSeek Android 客户端（`com.deepseek.chat`）的 LSPosed / Xposed 项目。当前开发分支正在渐进引入 Kotlin Runtime、Agent Core 与本地 API Gateway，同时保留既有 Java Hook 和宿主兼容边界。
+ROI 是面向官方 DeepSeek Android 客户端（`com.deepseek.chat`）的 LSPosed / Xposed 项目。feature/chatgpt-hook-adapter 分支另加入官方 ChatGPT Android（`com.openai.chatgpt`）的实验性只读宿主识别入口；ChatGPT 当前只记录 APK-set 指纹，不安装业务 Hook。模型、思考强度、提示词与会话功能仍处于逆向验证阶段。
 
 > **开发状态提醒：** 当前开发分支已扩展 OpenAI Chat Completions、Responses、Anthropic Messages、SSE 与工具调用协议桥接；但 Open 版 DeepSeek 原生 Completion Adapter 仍未接通。`GET /v1/models` 仅返回模型目录，三个 Completion 协议入口均保持开放并进入执行门面；原生引擎缺失时按请求返回明确的 `engine_missing`，不在 Open 版本级别隐藏或预先关闭协议入口。工具调用目前只将结构化调用结果返回客户端，不在模块内执行工具；Usage 为估算值并显式标记。请勿将协议路由可访问理解为模型已经可调用。
 
@@ -11,12 +11,12 @@ ROI 是面向官方 DeepSeek Android 客户端（`com.deepseek.chat`）的 LSPos
 | 当前开发基线 | `dev`（唯一日常开发分支） |
 | 宿主包名 | `com.deepseek.chat` |
 | 模块包名 | `ds.dsh.DeepSeek` |
-| Xposed 入口 | `ds.dsh.DeepSeek.Main` |
+| Xposed 入口 | `ds.dsh.DeepSeek.ModuleEntryRouter`（ChatGPT 分支） |
 | Provider authority | `ds.dsh.DeepSeek.XposedService` |
-| 目标宿主 | DeepSeek Android 2.7.1 / 2.7.2（versionCode 287 / 289 / 290） |
+| 目标宿主 | DeepSeek Android 2.7.1 / 2.7.2（versionCode 287 / 289 / 290）；ChatGPT 实验性只读识别 |
 | 开发架构基线 | `refactor/kotlin-hook-architecture` |
 
-当前开发基线的精确提交和 CI 状态见 [项目状态与交付基线](docs/PROJECT_STATUS.md)。自动发现与跨版本适配方案见 [ROI 自动发现引擎](docs/architecture/ROI_AUTO_DISCOVERY_ENGINE.md)。
+当前开发基线的精确提交和 CI 状态见 [项目状态与交付基线](docs/PROJECT_STATUS.md)。自动发现与跨版本适配方案见 [ROI 自动发现引擎](docs/architecture/ROI_AUTO_DISCOVERY_ENGINE.md)。ChatGPT 逆向与功能 Hook 目录见 [ChatGPT Android Hook 功能目录](docs/CHATGPT_ANDROID_HOOK_CATALOG.md)。
 
 ## 核心模块
 
