@@ -168,3 +168,15 @@ ChatGPT 与 DeepSeek 的偏好文件、日志、提示词库、会话索引必�
 ## 9. 当前结论
 
 已有可用的模型选择和请求参数逆向线索，但尚无足够证据安全启用 ChatGPT 生产 Hook。最短可靠路径是先把 P0 只读宿主识别与 P1 模型/思考强度链路做实，再逐项扩展提示词和会话功能。
+
+
+## 10. 当前分支实现快照
+
+分支 feature/chatgpt-hook-adapter 已完成首个隔离接入批次：
+- 新增 ModuleEntryRouter，按精确包名将 DeepSeek 路由到原 Main，将 ChatGPT 路由到独立 ChatGPTEntry。
+- 两种 APK 构建变体的 Xposed scope 均加入 com.openai.chatgpt。
+- ChatGPTEntry 只记录包名、UID、SDK、进程名，以及 base/split APK 的 SHA-256 和文件大小。
+- ChatGPTEntry 不调用 DeepSeek Main，不读写 DeepSeek 私有目录，不安装任何 ChatGPT 业务 Hook。
+- 逆向功能目录和证据等级已提交。
+
+**尚未完成：** 本分支尚未执行 Android 构建、APK 安装或真机验收；仓库现有 build workflow 仅监听 dev/main 的 push，feature 分支不会自动触发该工作流。ChatGPT 的模型/思考强度、提示词和会话 Hook 仍未启用。
